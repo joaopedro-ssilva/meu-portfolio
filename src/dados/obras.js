@@ -1,5 +1,5 @@
 // Os trabalhos. "medida" é a de verdade: a do arquivo no que é pra tela, a do papel ou do tecido no que foi impresso.
-import { DIRETORIA, REPO } from "./eu.js";
+import { REPO } from "./eu.js";
 
 const imagem = (pasta, id, forma, nome, de, medida) => ({ tipo: "imagem", id, src: `./${pasta}/${id}.webp`, grande: `./${pasta}/g/${id}.webp`, forma, nome, de, medida, curta: medida });
 // "em" é o segundo da prévia que virou capa (o vídeo começa nele, sem pulo) e "seg" é a duração do inteiro
@@ -38,8 +38,7 @@ const o = {
   jogo: { tipo: "video", id: "jogo", src: "./ia/jogo.mp4", capa: "./ia/jogo.webp", grande: "./ia/jogo.mp4", forma: 936 / 900, nome: "ADSClicker", de: "jogo do meu curso", medida: "Next.js, TypeScript e PostgreSQL", curta: "jogar", em: 0, liga: "https://adsclicker.biigstudio.com.br" },
   dados: { tipo: "dados", id: "dados", forma: 2.2, nome: "Data lake na AWS", de: "estágio em engenharia de dados, Compass UOL", curta: "2025" },
   codigo: { tipo: "codigo", id: "codigo", forma: 1.16, nome: "Esse site", de: "o cursor é desenhado na hora", medida: "código", curta: "ao vivo" },
-  colinas: { tipo: "video", id: "colinas", src: "./ia/colinas.mp4", capa: "./ia/colinas.webp", grande: "./ia/colinas.mp4", forma: 720 / 800, nome: "Site das colinas", de: "3D pra atravessar", medida: "gravado do site rodando", curta: "site", em: 0 },
-  diretoria: { tipo: "video", id: "diretoria", src: "./ia/diretoria.mp4", capa: "./ia/diretoria.webp", grande: "./ia/diretoria.mp4", forma: 846 / 984, nome: "DiretorIA", de: "vídeo com IA, em português", medida: "aberto no GitHub", curta: "GitHub", em: 0, liga: DIRETORIA },
+  colinas: { tipo: "video", id: "colinas", src: "./ia/colinas.mp4", capa: "./ia/colinas.webp", grande: "./ia/colinas.mp4", forma: 720 / 800, nome: "Site das colinas", de: "3D pra atravessar", medida: "gravado do site rodando", em: 0 },
 };
 
 // Marketing: um trabalho só com as quatro habilidades. "em" é o segundo em que cada uma entra no vídeo (sai do arte/juntos.mjs)
@@ -92,12 +91,12 @@ export const parede = {
     blocos: [
       { ...SISTEMAS, larga: [[o.camarim, o.jogo]], fina: [[o.camarim], [o.jogo]] },
       { ...DADOS, larga: [[o.dados]], fina: [[o.dados]] },
-      { ...IA, larga: [[o.codigo, o.diretoria]], fina: [[o.codigo], [o.diretoria]] },
+      { ...IA, larga: [[o.codigo, o.colinas]], fina: [[o.codigo], [o.colinas]] },
     ],
     tudo: { blocos: [
       { ...SISTEMAS, larga: [[o.camarim], [o.jogo, o.dayup]], fina: [[o.camarim], [o.jogo], [o.dayup]], linhas: [["Pra produtora de festa", "No Camarim, o dinheiro de cada evento fica num lugar só. Cada produtora entra e vê só o que é dela."], SISTEMAS.linhas[0], ["Pra treinar entrevista", "A IA faz cinco perguntas, lê as respostas e fecha com uma nota.", REPO + "simulator-entrevista-llm"]] },
       { ...DADOS, larga: [[o.dados]], fina: [[o.dados]], linhas: [["Entra", "Milhões de registros, guardados do jeito que chegaram."], ["Organiza", "Python e PySpark limpam, completam e põem tudo no mesmo formato."], ["Responde", "SQL confere cada etapa, e o painel mostra."]] },
-      { ...IA, larga: [[o.codigo, o.colinas], [o.diretoria, o.vez, o.ia_passar]], media: [[o.codigo], [o.colinas, o.diretoria], [o.vez, o.ia_passar]], fina: [[o.codigo], [o.colinas], [o.diretoria], [o.vez, o.ia_passar]] },
+      { ...IA, larga: [[o.codigo, o.colinas], [o.vez, o.ia_passar]], fina: [[o.codigo], [o.colinas], [o.vez, o.ia_passar]] },
       { nome: "O que eu uso", linhas: [["Na tela", "React, Next.js e TypeScript"], ["Por trás", "Python, FastAPI e Node.js"], ["Nos dados", "SQL, PostgreSQL, Redis e PySpark"], ["No ar", "Docker, AWS e GitHub Actions"]] },
     ] },
   },

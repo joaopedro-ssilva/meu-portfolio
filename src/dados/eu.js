@@ -18,7 +18,7 @@ export const contatos = [
   { nome: "E-mail", url: eu.email && `mailto:${eu.email}`, linha: eu.email, falta: "falta o teu e-mail" },
   { nome: "GitHub", url: eu.github && `https://github.com/${eu.github}`, linha: eu.github, falta: "falta o teu usuário" },
 ].filter((c) => c.url || RASCUNHO);
-export const REPO = `https://github.com/${eu.github}/`, DIRETORIA = REPO + "DiretorIA";
+export const REPO = `https://github.com/${eu.github}/`;
 
 // Sobre mim. "conto" é a frase grande, um item por parágrafo
 export const sobre = {
