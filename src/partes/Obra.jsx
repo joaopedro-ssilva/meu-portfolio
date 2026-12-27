@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { mostra } from "./Visor.jsx";
 import Codigo from "./Codigo.jsx";
 import Dados from "./Dados.jsx";
+import Etapa, { ETAPAS } from "./Festa.jsx";
 import Seta from "./Seta.jsx";
 import { calmo } from "../relogio.js";
 
@@ -17,7 +18,7 @@ function Gira({ src }) {
 }
 
 // os que são feitos na hora, em vez de imagem ou vídeo. Não abrem de perto
-const VIVOS = { codigo: <Codigo />, dados: <Dados /> };
+const VIVOS = { codigo: <Codigo />, dados: <Dados />, ...Object.fromEntries(ETAPAS.map((e) => [e, <Etapa key={e} qual={e} />])) };
 
 export default function Obra({ o, lista, ordem }) {
   const el = useRef(null);

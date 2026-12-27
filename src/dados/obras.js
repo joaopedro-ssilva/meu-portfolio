@@ -41,26 +41,26 @@ const o = {
   colinas: { tipo: "video", id: "colinas", src: "./ia/colinas.mp4", capa: "./ia/colinas.webp", grande: "./ia/colinas.mp4", forma: 720 / 800, nome: "Site das colinas", de: "3D pra atravessar", medida: "gravado do site rodando", em: 0 },
 };
 
-// Marketing: um trabalho só com as quatro habilidades. "em" é o segundo em que cada uma entra no vídeo (sai do arte/juntos.mjs)
+// Marketing: uma festa inventada, a GIRA, pra não repetir as artes das outras abas. "cena" é a tela de cada habilidade (partes/Festa.jsx)
 export const juntos = {
-  obra: o.night, src: "./videos/juntos.mp4", capa: "./videos/juntos.webp",
+  nome: "Gira", de: "festa inventada, feita em código",
   partes: [
-    { nome: "Design", em: 0, diz: "A letra, a cor e a luz da festa." },
-    { nome: "Motion", em: 4.5, diz: "Cada letra entra na sua vez." },
-    { nome: "Edição", em: 9.83, diz: "Filmagem de verdade, cortada na batida." },
-    { nome: "IA", em: 15.17, diz: "Pra automatizar os seus trabalhos e atendimentos." },
+    { nome: "Design", cena: "post", diz: "A letra, a cor e a luz da festa." },
+    { nome: "Motion", cena: "story", diz: "Cada letra entra na sua vez." },
+    { nome: "Edição", cena: "reels", diz: "Cena curta, cortada na batida." },
+    { nome: "IA", cena: "papo", diz: "Pra automatizar os seus trabalhos e atendimentos." },
   ],
 };
 
-// o caminho de uma festa, na página do Marketing. Só o que aconteceu, sem número inventado
-export const caminho = "E esse foi o caminho de uma festa, do primeiro aviso até o dia.";
-const passo = (p, porque, x) => ({ ...x, passo: p, porque });
+// o caminho da festa, na página do Marketing. Cada etapa tem a tela dela
+export const caminho = "O caminho de uma festa, do primeiro aviso até o dia.";
+const passo = (tipo, nome, porque) => ({ tipo, id: tipo, forma: STORY, passo: nome, porque });
 const passos = [
-  passo("Avisa", "Vendas abertas. Primeiro todo mundo precisa saber que existe.", imagem("trafego", "vendas", STORY, "Vendas abertas", "The Last Night", "1080 × 1920")),
-  passo("Anuncia", "O flyer vira vídeo, com o lugar do botão de compra já guardado.", video("trafego", 0, "Anúncio em vídeo", "The Last Night", 15)),
-  passo("Dá um motivo", "Open de Beats até 00h30: um motivo pra chegar cedo.", imagem("trafego", "beats", STORY, "Open Beats", "The Last Night", "1080 × 1920")),
-  passo("Aperta", "O mapa mostra o que já esgotou. Quem estava pensando decide.", imagem("trafego", "camarotes", STORY, "Camarotes esgotados", "The Last Night", "1080 × 1920")),
-  passo("Chama", "No dia, duas palavras: é hoje.", o.night),
+  passo("avisa", "Avisa", "O perfil muda de cara."),
+  passo("anuncia", "Anuncia", "O flyer anda e já vende."),
+  passo("motivo", "Dá um motivo", "Pra chegar cedo."),
+  passo("aperta", "Aperta", "Quem estava pensando decide."),
+  passo("chama", "Chama", "No dia, duas palavras."),
 ];
 
 // Tecnologia. O Camarim é o destaque. O sistema da concessionária aparece só em texto
