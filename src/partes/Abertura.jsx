@@ -1,6 +1,7 @@
 // A primeira tela, inteira só dele: quem é, o que faz e a foto. Cada coisa da frase leva pra aba dela.
 // A foto sai de trás da faixa preta, e a moldura verde mostra dentro dela a trama da palavra da vez (quem move é o palco.js).
 import { useEffect, useRef } from "react";
+import Luz from "./Luz.jsx";
 import Seta from "./Seta.jsx";
 import { abas } from "../dados/abas.js";
 import { calmo } from "../relogio.js";
@@ -12,6 +13,7 @@ export default function Abertura({ modo, poeModo, vai, longe }) {
   const P = (i, fim) => <span className="junta"><a className="palavra" href={"#" + abas[i].id} data-viva={modo === i || undefined} onPointerEnter={() => { mao.current = true; poeModo(i); }} onPointerLeave={() => { mao.current = false; }} onClick={(e) => { e.preventDefault(); vai(i); }}>{abas[i].palavra}</a>{fim}</span>;
   return (
     <section className="abertura" id="inicio">
+      <Luz />
       <div className="diz">
         <p className="ola">Oi, eu sou o João Pedro.</p>
         <h1 className="frase"><span>Eu faço {P(0, ",")}</span> <span>{P(1, ",")} {P(2)}</span> <span>e {P(3, ".")}</span></h1>

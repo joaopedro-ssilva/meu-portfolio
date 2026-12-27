@@ -10,8 +10,9 @@ export const eu = {
 // Rascunho: contato vazio aparece avisando o que falta. Em false, o que estiver vazio some.
 export const RASCUNHO = false;
 const fone = (n) => n.replace(/^55(\d\d)(\d{4,5})(\d{4})$/, "($1) $2-$3");
+export const zap = (recado) => `https://wa.me/${eu.whatsapp}?text=${encodeURIComponent(recado)}`;
 export const contatos = [
-  { nome: "WhatsApp", url: eu.whatsapp && `https://wa.me/${eu.whatsapp}?text=${encodeURIComponent("Oi, João!")}`, linha: fone(eu.whatsapp), falta: "falta o teu número" },
+  { nome: "WhatsApp", url: eu.whatsapp && zap("Oi, João!"), linha: fone(eu.whatsapp), falta: "falta o teu número" },
   { nome: "Instagram", url: eu.instagram && `https://instagram.com/${eu.instagram}`, linha: "@" + eu.instagram, falta: "falta o teu @" },
   { nome: "LinkedIn", url: eu.linkedin && `https://www.linkedin.com/in/${eu.linkedin}`, linha: eu.linkedin, falta: "falta o teu link" },
   { nome: "E-mail", url: eu.email && `mailto:${eu.email}`, linha: eu.email, falta: "falta o teu e-mail" },

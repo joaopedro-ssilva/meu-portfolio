@@ -31,7 +31,7 @@ export default function Obra({ o, lista, ordem }) {
         </button>
       )}
       <figcaption>
-        {o.passo ? <><b className="passo">{o.passo}</b><span className="porque">{o.porque}</span></> : <><b>{o.nome}</b><span>{o.de}</span>{o.liga ? <a className="medida" href={o.liga} target="_blank" rel="noreferrer">{o.curta}<Seta /></a> : <em className={"medida" + (o.tipo === "video" ? " mini" : "")}>{o.curta}</em>}</>}
+        {o.passo ? <><b className="passo">{o.passo}</b><span className="porque">{o.porque}</span></> : <><b>{o.nome}</b><span>{o.de}</span>{o.liga ? <a className="medida" href={o.liga} target="_blank" rel="noreferrer">{o.curta}<Seta /></a> : o.curta && <em className={"medida" + (o.tipo === "video" ? " mini" : "")}>{o.curta}</em>}</>}
       </figcaption>
     </figure>
   );

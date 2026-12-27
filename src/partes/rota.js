@@ -1,8 +1,8 @@
-// O endereço manda: #/design abre a página da aba, e o voltar do navegador fecha.
+// O endereço manda: #/ia abre a página da aba, e o voltar do navegador fecha. Só tem página a aba com "falado".
 import { useSyncExternalStore } from "react";
 import { abas } from "../dados/abas.js";
 
-const le = () => abas.findIndex((a) => location.hash === "#/" + a.id), avisa = () => dispatchEvent(new Event("rota"));
+const le = () => abas.findIndex((a) => a.falado && location.hash === "#/" + a.id), avisa = () => dispatchEvent(new Event("rota"));
 const ouve = (f) => { for (const n of ["popstate", "hashchange", "rota"]) addEventListener(n, f); return () => { for (const n of ["popstate", "hashchange", "rota"]) removeEventListener(n, f); }; };
 export const useRota = () => useSyncExternalStore(ouve, le);
 // enquanto tem página aberta, quem decide onde a inicial para é o site: sem isso o navegador volta pra folha de onde a pessoa saiu

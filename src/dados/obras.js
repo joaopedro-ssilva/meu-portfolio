@@ -7,10 +7,6 @@ const video = (id, em, nome, de, seg) => ({ tipo: "video", id, src: `./videos/${
 const POST = 4 / 5, STORY = 9 / 16;
 
 const o = {
-  bandeira: imagem("design", "bandeira", 3000 / 1977, "Bandeira", "La Noche Latina", "2,20 × 1,45 m"),
-  cracha: imagem("design", "cracha", 1417 / 2173, "Crachá", "La Noche Latina", "54 × 86 mm"),
-  trios: imagem("design", "dois-trios", POST, "Dois trios", "Praieiro, 10 anos", "1080 × 1350"),
-  cardapio: imagem("design", "cardapio", 3508 / 4962, "Cardápio", "La Noche Latina", "297 × 420 mm"),
   // as da pasta trabalhos/ (arte/trabalhos.mjs)
   ferias: imagem("design", "ferias", POST, "De férias com a South", "South Prod", "2160 × 2700"),
   lastnight: imagem("design", "last-night", POST, "Lançamento", "The Last Night", "4320 × 5400"),
@@ -24,23 +20,18 @@ const o = {
   flashlineup: imagem("design", "flash-lineup", POST, "Line-up", "Flashback", "1080 × 1350"),
   flashhoje: imagem("design", "flash-hoje", STORY, "É hoje", "Flashback", "1080 × 1920"),
   // "gira": anda sozinho enquanto está na tela, sem esperar o cursor
-  abada: { tipo: "video", gira: true, id: "abada-gira", src: "./design/abada-gira-previa.mp4", capa: "./design/abada-gira.webp", grande: "./design/abada-gira.mp4", forma: POST, nome: "Abadá", de: "Praieiro, 10 anos", medida: "3D, 2160 × 2700", curta: "3D", em: 0 },
-  lineup: imagem("design", "lineup", POST, "Line-up", "La Noche Latina", "1080 × 1350"),
+  abada: { tipo: "video", gira: true, id: "abada-gira", src: "./design/abada-gira-previa.mp4", capa: "./design/abada-gira.webp", grande: "./design/abada-gira.mp4", forma: POST, nome: "Post 3D do abadá", de: "Praieiro, 10 anos", medida: "2160 × 2700", em: 0 },
 
-  night: video("the-last-night", 7.3, "É hoje", "The Last Night", 37),
+  night: video("the-last-night", 7, "É hoje", "The Last Night", 37),
   ia_passar: video("voce-ia-passar", 1.6, "Você ia passar", "Meu perfil", 36),
   guimaraes: video("guimaraes", 2.4, "Guimarães", "La Noche Latina", 22),
   sete: video("sete", 3.4, "Sete mudanças", "Meu perfil", 60),
-  praieiro: video("praieiro", 7, "Guimarães", "Praieiro, 10 anos", 34),
+  virada: video("virada", 0, "O lote vira hoje", "Praieiro, 10 anos", 15),
   biig: video("biig", 6.4, "A Biig faz o seu site", "Biig Studio", 30),
-  vlineup: video("lineup", 0, "Line-up", "La Noche Latina", 15),
-  caso: video("caso", 0.9, "Caso encerrado", "Meu perfil", 46),
   outubro: video("outubro", 5.9, "October Dates", "DJ Wandec", 25),
   verano: video("verano", 7.2, "Edición Verano", "La Noche Latina", 15),
   cubo: { ...video("cubo", 1.45, "Cubo de vidro", "DJ Wandec", 10), forma: 16 / 9, medida: "1920 × 1080, 10 s" },
   vez: video("vez-da-ia", 6.2, "A vez da IA", "Meu perfil", 42),
-  roxo: video("wandec-roxo", 2.2, "Wandec", "La Noche Latina", 22),
-  noche: video("la-noche", 4.4, "É hoje", "La Noche Latina", 22),
 
   camarim: { tipo: "video", id: "camarim", src: "./ia/camarim.mp4", capa: "./ia/camarim.webp", grande: "./ia/camarim.mp4", forma: 1200 / 674, nome: "Camarim", de: "gestão pra quem produz festa", medida: "Next.js, TypeScript e PostgreSQL", curta: "abrir", em: 0, liga: "https://www.appcamarim.com.br/" },
   dayup: { ...imagem("ia", "dayup", 515 / 734, "Day UP", "app de rotina", "React, FastAPI e PostgreSQL"), curta: "código", liga: REPO + "DayUP" },
@@ -83,19 +74,19 @@ const IA = { nome: "IA e código", diz: "A IA digita. Quem escolhe sou eu." };
 
 // feed (4:5) e story (9:16) se revezam de lugar em cada fileira, e as cores também
 const DESIGN = {
-  larga: [[o.ferias, o.lastnight, o.flashhoje], [o.despedida, o.abada, o.biigcarrossel], [o.agosto, o.ressaca, o.save], [o.zoovet, o.flashlineup, o.beats]],
-  fina: [[o.ferias, o.flashhoje], [o.despedida, o.lastnight], [o.abada, o.biigcarrossel], [o.ressaca, o.agosto], [o.save, o.zoovet], [o.beats, o.flashlineup]],
+  larga: [[o.ferias, o.lastnight, o.flashhoje], [o.despedida, o.abada, o.biigcarrossel], [o.flashlineup, o.ressaca, o.save], [o.zoovet, o.agosto, o.beats]],
+  fina: [[o.ferias, o.flashhoje], [o.despedida, o.lastnight], [o.abada, o.biigcarrossel], [o.ressaca, o.flashlineup], [o.save, o.zoovet], [o.beats, o.agosto]],
 };
 const MOTION = {
-  larga: [[o.vez, o.outubro, o.verano, o.ia_passar], [o.cubo, o.night], [o.guimaraes, o.sete, o.praieiro, o.biig]],
-  fina: [[o.vez, o.ia_passar], [o.outubro, o.verano], [o.cubo], [o.night, o.sete]],
+  larga: [[o.virada, o.biig, o.vez, o.verano], [o.cubo, o.night], [o.ia_passar, o.guimaraes, o.sete, o.outubro]],
+  fina: [[o.virada, o.biig], [o.vez, o.verano], [o.cubo], [o.night, o.ia_passar], [o.guimaraes, o.outubro]],
 };
 
 // O que aparece em cada aba, em fileiras. "larga" é computador, "fina" é celular e "media" é tablet (sem ela, vale a larga). Na mesma fileira tudo fica da mesma altura.
 export const parede = {
-  // as preferidas do João ficam todas na página inicial. "Ver tudo" repete e soma as outras
-  design: { ...DESIGN, tudo: { larga: [...DESIGN.larga, [o.bandeira, o.cracha], [o.trios, o.cardapio, o.lineup]], fina: [...DESIGN.fina, [o.bandeira], [o.cracha, o.trios], [o.cardapio, o.lineup]] } },
-  motion: { ...MOTION, tudo: { larga: [...MOTION.larga, [o.caso, o.vlineup, o.noche, o.roxo]], fina: [...MOTION.fina, [o.guimaraes, o.praieiro], [o.biig, o.caso], [o.vlineup, o.noche], [o.roxo]] } },
+  // Design e Motion mostram tudo aqui, sem página própria: a de cada um só existe se a aba tiver "falado" (abas.js)
+  design: DESIGN,
+  motion: MOTION,
   // tecnologia vem em blocos: cada um tem título, fileiras e, se precisar, linhas de texto (o que não dá pra mostrar em imagem)
   ia: {
     blocos: [

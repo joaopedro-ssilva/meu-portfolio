@@ -31,8 +31,8 @@ export default function App() {
   }, [rota, vai]);
 
   const abrePagina = useCallback((e, i) => { if (outroLugar(e)) return; e.preventDefault(); if (rota < 0) { saiu.current = scrollY; abre(i); } else troca(i); }, [rota]);
-  // na página inicial a aba rola até a parte dela. Dentro de uma página, abre a outra, e a da vez fecha. O Sobre (4) só existe na inicial
-  const toca = useCallback((e, i) => { if (outroLugar(e)) return; e.preventDefault(); if (rota < 0) vai(i); else if (i === rota) fecha(); else if (i > 3) { depois.current = () => vai(i, "auto"); fecha(); } else troca(i); }, [rota, vai]);
+  // na página inicial a aba rola até a parte dela. Dentro de uma página, abre a outra, e a da vez fecha. Quem não tem página (Design, Motion e o Sobre) volta pra inicial, na parte dela
+  const toca = useCallback((e, i) => { if (outroLugar(e)) return; e.preventDefault(); if (rota < 0) vai(i); else if (i === rota) fecha(); else if (!abas[i]?.falado) { depois.current = () => vai(i, "auto"); fecha(); } else troca(i); }, [rota, vai]);
   const contato = useCallback((e) => { e.preventDefault(); if (rota < 0) return praFim(); depois.current = () => praFim("auto"); fecha(); }, [rota, praFim]);
   const inicio = useCallback((e) => { e.preventDefault(); if (rota < 0) return rola(0); depois.current = () => scrollTo(0, 0); fecha(); }, [rota, rola]);
 
