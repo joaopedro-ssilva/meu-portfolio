@@ -1,0 +1,1 @@
+export default function Seta({ baixo }) { return <svg className={"seta" + (baixo ? " baixo" : "")} viewBox="0 0 24 24" aria-hidden="true"><path d={baixo ? "M12 4v16M5 13l7 7 7-7" : "M5 19 19 5M8 5h11v11"} /></svg>; }
