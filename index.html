@@ -3,6 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // A altura da tela no celular é a da chegada. Alguns navegadores (o do Instagram) crescem a página quando a barra deles some, e o tamanho das coisas mudava no meio da rolagem.
+      // Só mede de novo antes da primeira rolagem e quando a tela gira.
+      (function () {
+        if (!matchMedia("(pointer: coarse), (hover: none)").matches && !/Android|iPhone|iPad/.test(navigator.userAgent)) return;
+        var r = document.documentElement, largura = 0, livre = 0, rolou = false;
+        function altura() { var d = document.createElement("div"), a; d.style.cssText = "position:fixed;top:0;height:100svh;visibility:hidden"; r.appendChild(d); a = d.offsetHeight; d.remove(); return a || innerHeight; }
+        function mede() { var gira = innerWidth !== largura, agora = Date.now(); if (gira) { largura = innerWidth; livre = agora + 700; } if (rolou && agora > livre) return; var a = altura(); if (a > 200) r.style.setProperty("--svh", a / 100 + "px"); }
+        function prende() { rolou = true; } function rola() { if (scrollY > 2) rolou = true; }
+        mede(); addEventListener("resize", mede); addEventListener("touchmove", prende, { passive: true }); addEventListener("scroll", rola, { passive: true });
+      })();
+    </script>
     <title>João Pedro: design, motion, IA e marketing</title>
     <meta name="description" content="Eu faço a arte, o vídeo, o site e o marketing. Trabalhos de design, motion design, IA e tecnologia, e como tudo isso se junta." />
     <meta name="theme-color" content="#dad5ca" />
